@@ -1,11 +1,13 @@
-"""Regenerate privacy/index.html and terms/index.html from the source Markdown.
+"""Regenerate privacy/index.html from the source Markdown.
+
+The terms and support pages come from build_i18n_pages.py.
 
 Run from the repo root:
 
     pip install markdown
     python3 scripts/convert_legal.py
 
-The source of truth is docs/legal/privacy_policy.md and terms_of_service.md
+The source of truth is docs/legal/privacy_policy.md
 in the main onus repo (private). This script assumes that repo is checked
 out as a sibling directory: ../onus relative to this repo's root.
 """
@@ -64,9 +66,4 @@ if __name__ == "__main__":
         "Privacy Policy",
         os.path.join(ROOT, "privacy", "index.html"),
     )
-    convert(
-        os.path.join(SOURCE_REPO, "terms_of_service.md"),
-        "Terms of Service",
-        os.path.join(ROOT, "terms", "index.html"),
-    )
-    print("Regenerated privacy/index.html and terms/index.html")
+    print("Regenerated privacy/index.html")

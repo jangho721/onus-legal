@@ -1,13 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="support">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support — On/Us</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" hreflang="en" href="https://joinonus.app/support/">
+<link rel="alternate" hreflang="ko" href="https://joinonus.app/ko/support/">
+<link rel="alternate" hreflang="ja" href="https://joinonus.app/ja/support/">
+<link rel="alternate" hreflang="x-default" href="https://joinonus.app/support/">
+<script src="/lang.js" defer></script>
 </head>
 <body>
-<header><a class="brand" href="/">On/Us</a></header>
+<header>
+<a class="brand" href="/">On/Us</a>
+<select class="lang-select" id="lang-select" aria-label="Language" hidden>
+<option value="en" selected>English</option>
+<option value="ko">한국어</option>
+<option value="ja">日本語</option>
+</select>
+<noscript><nav class="lang-links"><a href="/support">English</a> · <a href="/ko/support">한국어</a> · <a href="/ja/support">日本語</a></nav></noscript>
+</header>
 <main>
 <h1>Support</h1>
 <p>Need help with On/Us, or can't open the app? Email us.</p>
