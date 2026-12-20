@@ -43,8 +43,9 @@
     return;
   }
 
-  // A stored choice always wins, so the automatic redirect runs only without one.
-  if (!getStored()) {
+  // The automatic redirect runs only from the English pages, so a direct link
+  // to a ko or ja page is never overridden. A stored choice also disables it.
+  if (current === 'en' && !getStored()) {
     var detected = deviceLang();
     if (detected && detected !== current) {
       window.location.replace(pathFor(detected));
