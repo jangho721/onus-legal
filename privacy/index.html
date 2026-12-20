@@ -11,7 +11,7 @@
 <main>
 <h1>Privacy Policy</h1>
 <p><strong>On/Us</strong> ("the App", "we", "our")<br />
-Last updated: 2026-12-18</p>
+Last updated: 2026-12-20</p>
 <hr />
 <h2>1. Introduction</h2>
 <p>On/Us is a private social network for close friends. This policy explains what personal data we collect, how we use it, and your rights. By using On/Us you agree to the practices described here.</p>
@@ -24,12 +24,21 @@ Last updated: 2026-12-18</p>
 <li>Phone number and date of birth (collected at sign-up)</li>
 <li>Profile image (optional — uploaded by you)</li>
 <li>Profile message and link (optional)</li>
+<li>Password (stored only as a one-way hash, never in readable form)</li>
+<li>Account records: the time you agreed to the terms, the time of your last sign-in, and your in-app settings (notifications, read receipts, location storage)</li>
 </ul>
 <h3>2.2 Content You Create</h3>
 <ul>
 <li>Photos and short videos you capture and upload (stored on AWS S3)</li>
 <li>Text captions, friend tags, and emotion tags you attach to posts</li>
-<li>Chat messages you send</li>
+<li>Reactions you leave on posts</li>
+<li>Chat messages you send, including photos and videos you send in chat, and reactions to messages</li>
+<li>Your friend list, your invite token, and the members you blocked</li>
+<li>Places you want to visit (wishlist): the text and link you enter, and an optional place name with its coordinates</li>
+<li>Your taste ratings of places (good / neutral / bad, and the comparisons you make)</li>
+<li>Feedback and inquiries you send us (including an optional image)</li>
+<li>Reports you send (the reason, an optional description and an optional image)</li>
+<li>In-app notifications sent to you</li>
 </ul>
 <h3>2.3 Location Data</h3>
 <ul>
@@ -42,7 +51,7 @@ Last updated: 2026-12-18</p>
 <h3>2.4 Device and Technical Data</h3>
 <ul>
 <li>Device token for push notifications (APNs / FCM)</li>
-<li>Server error logs for debugging</li>
+<li>Server logs for debugging and security: the time, the type of request and the result. They can contain your member number and a network (IP) address. Section 6 lists what the logs hide and how long they are kept</li>
 <li>Usage events: the type and time of actions such as opening the feed, uploading a post or sending a message. They contain no post, photo or message content.</li>
 </ul>
 <hr />
@@ -109,12 +118,24 @@ We <strong>do not</strong> profile you for comparison metrics (no follower count
 <td>Until you delete them, or 30 days after your account deletion request</td>
 </tr>
 <tr>
+<td>Deleted posts</td>
+<td>A post you delete is kept for 30 days, and you can restore it during that time. After 30 days the post and its photo or video are permanently deleted. If you permanently delete a post yourself before then, it is deleted at once</td>
+</tr>
+<tr>
 <td>Chat messages</td>
 <td>Kept in the conversation. After your account is deleted (30 days after the deletion request), messages you sent, including attachments, stay in the other participant's chat history, and your name is shown as "Unknown"</td>
 </tr>
 <tr>
+<td>Deleted chat messages</td>
+<td>If you delete a message you sent, its content is no longer shown to anyone, but the message, including a photo or video, stays stored on our server. It is handled like your other chat messages when your account is deleted</td>
+</tr>
+<tr>
 <td>Location data</td>
-<td>Tied to the post — deleted when post is deleted</td>
+<td>Tied to the post. Deleted together with the post (see "Deleted posts")</td>
+</tr>
+<tr>
+<td>Wishlist, taste ratings, block records, notifications and device tokens</td>
+<td>Until 30 days after your account deletion request, then deleted. An item you delete or a block you lift is no longer shown, but stays stored until then</td>
 </tr>
 <tr>
 <td>Account data (including profile images)</td>
@@ -130,7 +151,11 @@ We <strong>do not</strong> profile you for comparison metrics (no follower count
 </tr>
 <tr>
 <td>Usage events</td>
-<td>After your account is deleted, kept without any link to you (the identifier is replaced with a random value). Deleted 24 months after creation; only monthly totals remain</td>
+<td>Stored linked to you until your account is deleted (30 days after the deletion request). After that, kept without any link to you (the identifier is replaced with a random value). No fixed deletion period is set at this time</td>
+</tr>
+<tr>
+<td>Server logs</td>
+<td>Application logs: one file per day, and only the 30 most recent files are kept (about 30 days). Other server output logs are limited by size (at most 30 MB per server component) and are erased when that component is replaced during a server update; they have no fixed time period. Application logs remove sign-in tokens and email addresses. Web request logs remove the query part of web addresses (search text, coordinates and sign-in tokens). Proxy error logs also remove request headers and hide the last part of the IP address</td>
 </tr>
 </tbody>
 </table>
@@ -148,32 +173,99 @@ We <strong>do not</strong> profile you for comparison metrics (no follower count
 <tr>
 <td>AWS S3 / CloudFront</td>
 <td>Media storage and delivery</td>
-<td>https://aws.amazon.com/privacy/</td>
+<td><a href="https://aws.amazon.com/privacy/">https://aws.amazon.com/privacy/</a></td>
 </tr>
 <tr>
 <td>Firebase (FCM)</td>
-<td>Push notifications</td>
-<td>https://firebase.google.com/support/privacy</td>
+<td>Push notifications (your device token and the notification text are sent: for a chat message, the sender's name and the first 50 characters of the message)</td>
+<td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
 </tr>
 <tr>
 <td>Apple APNs</td>
 <td>iOS push notifications</td>
-<td>https://www.apple.com/legal/privacy/</td>
+<td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td>
 </tr>
 <tr>
 <td>Amazon SES</td>
 <td>Sending verification and inquiry-reply emails (your email address is sent)</td>
-<td>https://aws.amazon.com/privacy/</td>
+<td><a href="https://aws.amazon.com/privacy/">https://aws.amazon.com/privacy/</a></td>
 </tr>
 <tr>
 <td>Kakao Local API</td>
 <td>Place search (the search text is sent through our server; for nearby places, and when a search uses your location, your current coordinates are also sent. We do not store them. Kakao handles them under its own policy)</td>
-<td>https://www.kakao.com/policy/privacy</td>
+<td><a href="https://www.kakao.com/policy/privacy">https://www.kakao.com/policy/privacy</a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>Where your data is stored.</strong> Our server, database, media storage (AWS S3) and email sending (Amazon SES) run in the AWS Seoul region (ap-northeast-2), Republic of Korea.</p>
 <hr />
-<h2>8. Your Rights</h2>
+<h2>8. International Transfers</h2>
+<p>Our server, database, media storage (AWS S3) and email sending (Amazon SES) run in the AWS Seoul region (ap-northeast-2), Republic of Korea (Section 7). Storing data there is not a transfer abroad. The table below lists every service that receives your data and where it may be processed.</p>
+<table>
+<thead>
+<tr>
+<th>Recipient</th>
+<th>Data</th>
+<th>Purpose</th>
+<th>Where processed</th>
+<th>Retention by the recipient</th>
+<th>Privacy Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amazon Web Services (server, database, S3)</td>
+<td>The data in Section 2 that we store</td>
+<td>Running our server and storing data</td>
+<td>AWS Seoul region, Republic of Korea. Not a transfer abroad</td>
+<td>Until we delete it (Section 6)</td>
+<td><a href="https://aws.amazon.com/privacy/">https://aws.amazon.com/privacy/</a></td>
+</tr>
+<tr>
+<td>Amazon Web Services (SES)</td>
+<td>Your email address and the email (verification email, inquiry reply)</td>
+<td>Sending email</td>
+<td>AWS Seoul region, Republic of Korea. Not a transfer abroad</td>
+<td>Governed by the recipient's own policy</td>
+<td><a href="https://aws.amazon.com/privacy/">https://aws.amazon.com/privacy/</a></td>
+</tr>
+<tr>
+<td>Amazon Web Services (CloudFront)</td>
+<td>Photos and videos stored in S3 (posts, chat, profile images, attachments), and the network (IP) address of the device that opens them</td>
+<td>Delivering photos and videos</td>
+<td>Edge locations worldwide. May be processed outside Korea</td>
+<td>Governed by the recipient's own policy</td>
+<td><a href="https://aws.amazon.com/privacy/">https://aws.amazon.com/privacy/</a></td>
+</tr>
+<tr>
+<td>Google (Firebase Cloud Messaging)</td>
+<td>Your device token; the push title and text (for a chat message: the sender's name and the first 50 characters of the message; for other notifications: a short text that can contain the name of the friend who acted); the ids the app needs to open the related screen</td>
+<td>Sending push notifications</td>
+<td>May be processed outside Korea</td>
+<td>Governed by the recipient's own policy</td>
+<td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
+<td>Apple (APNs)</td>
+<td>The same push data, relayed by Firebase Cloud Messaging</td>
+<td>Delivering push notifications to your iPhone</td>
+<td>May be processed outside Korea</td>
+<td>Governed by the recipient's own policy</td>
+<td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td>
+</tr>
+<tr>
+<td>Kakao (Kakao Local API)</td>
+<td>Your search text; for nearby places, and when a search uses your location, your current coordinates. Sent through our server. We do not store them</td>
+<td>Place search</td>
+<td>Republic of Korea. Not a transfer abroad</td>
+<td>Governed by the recipient's own policy</td>
+<td><a href="https://www.kakao.com/policy/privacy">https://www.kakao.com/policy/privacy</a></td>
+</tr>
+</tbody>
+</table>
+<p>Data reaches Firebase Cloud Messaging and Apple APNs each time a push notification is sent to you. Data reaches CloudFront each time a photo or video is opened.</p>
+<hr />
+<h2>9. Your Rights</h2>
 <p>You may at any time:</p>
 <ul>
 <li><strong>Access</strong> the data we hold about you — contact us at privacy@joinonus.app</li>
@@ -182,13 +274,13 @@ We <strong>do not</strong> profile you for comparison metrics (no follower count
 <li><strong>Opt out</strong> of location storage entirely (in-app Settings) — coordinate storage stays off until you explicitly turn it on, and turning it off later stops storage for every subsequent capture</li>
 </ul>
 <hr />
-<h2>9. Children</h2>
+<h2>10. Children</h2>
 <p>On/Us is not directed at children under 14. We do not knowingly collect data from children under 14. If you believe a child has registered, contact us at privacy@joinonus.app and we will delete the account.</p>
 <hr />
-<h2>10. Changes to This Policy</h2>
+<h2>11. Changes to This Policy</h2>
 <p>We will notify you in-app at least 7 days before any material change takes effect. Continued use after the effective date constitutes acceptance.</p>
 <hr />
-<h2>11. Contact</h2>
+<h2>12. Contact</h2>
 <p>privacy@joinonus.app</p>
 </main>
 <footer>
